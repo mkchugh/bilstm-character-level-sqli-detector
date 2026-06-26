@@ -1,0 +1,43 @@
+FINAL DATASET SUMMARY
+======================
+Project: AI-Based SQL Injection Detection using Character-level BiLSTM
+         with Forensic Evidence Logging
+
+SOURCES USED
+-------------
+sqli.csv                     Kaggle SQL Injection Dataset (UTF-16)
+sqliv2.csv                   Kaggle SQL Injection Dataset v2 (UTF-16)
+SQLiV3.csv                   SQL Injection Dataset v3
+cisc_normalTraffic_train.txt CSIC 2010 Normal HTTP Traffic
+cisc_anomalousTraffic_test.txt CSIC 2010 Attack HTTP Traffic
+
+
+PREPROCESSING APPLIED
+----------------------
+1. Lowercase conversion
+2. URL decoding (multi-pass for double-encoded payloads)
+3. HTML entity decoding
+4. Whitespace normalisation
+5. Excessive repetition collapsing (>3 identical chars)
+6. SHA-256 exact deduplication
+
+OUTPUT FILES
+-------------
+training_pool.csv        40,480 records  SQLi: 13,081  Normal: 27,399  (70%)
+validation_set.csv        8,674 records  SQLi:  2,803  Normal:  5,871  (15%)
+test_set.csv              8,675 records  SQLi:  2,803  Normal:  5,872  (15%)
+obfuscation_eval_set.csv  7,751 records  SQLi:  3,054  Normal:  4,697  (held-out)
+
+TOTAL CLEAN RECORDS: 57,829 (training + val + test)
+
+COLUMNS IN ALL OUTPUT FILES
+-----------------------------
+payload   Preprocessed input string
+label     1 = SQLi, 0 = Normal
+source    Originating dataset file
+sha256    SHA-256 hash of payload for integrity verification
+
+
+Scripts included:
+  build_dataset.py       Reproduces training/val/test splits from raw sources
+  synthetic_generator.py Reproduces the obfuscation eval set from scratch

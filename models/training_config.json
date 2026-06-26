@@ -1,0 +1,20 @@
+{
+  "max_len": 300,
+  "vocab_size": 150,
+  "embedding_dim": 64,
+  "lstm_units": 128,
+  "dropout_rate": 0.3,
+  "learning_rate": 0.001,
+  "batch_size": 128,
+  "epochs_trained": 30,
+  "best_epoch": 28,
+  "best_val_loss": 0.11530059576034546,
+  "best_val_accuracy": 0.9123818278312683,
+  "test_auc": 0.9870280577155072,
+  "obfuscation_auc": 0.9685464938307025,
+  "class_weights": {
+    "0": 0.7387130917186758,
+    "1": 1.5472823178656065
+  },
+  "seed": 42
+}
